@@ -6,6 +6,11 @@ one version number covers the server and its browser client (`packages/oauth-dpo
 
 ## [Unreleased]
 
+### Changed
+- Security: `SECURITY.md` (private reporting through GitHub), Dependabot updates for the Composer and npm
+  dependencies, the Docker images and the GitHub Actions. The actions are pinned to commit hashes, with
+  `actions/checkout` 7 instead of 4.
+
 ## [0.7.0] - 2026-11-09
 
 ### Added
