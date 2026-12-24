@@ -2,7 +2,7 @@
 # Demo SPA image: built with Vite, served by nginx on port 80.
 # The browser client comes from the "oauth-dpop-client" build context (packages/oauth-dpop-client),
 # placed where vite.config.js expects it: ../../packages/oauth-dpop-client from the SPA.
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /src/demo/spa
 COPY package.json package-lock.json* ./
 RUN npm install --no-audit --no-fund
