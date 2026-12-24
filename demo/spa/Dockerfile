@@ -15,7 +15,7 @@ ARG VITE_API_URL=http://localhost:8081
 ENV VITE_ISSUER=$VITE_ISSUER VITE_CLIENT_ID=$VITE_CLIENT_ID VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/demo/spa/dist /usr/share/nginx/html
 EXPOSE 80
