@@ -1,0 +1,39 @@
+# Opens pull requests to update the dependencies, the Docker base images and the pinned GitHub Actions
+version: 2
+updates:
+  - package-ecosystem: composer
+    directories: [/, /demo/api]
+    schedule:
+      interval: weekly
+    groups:
+      # One pull request for all the compatible updates
+      composer-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Symfony stays on the 7.4 LTS; its patch versions are still proposed
+      - dependency-name: symfony/*
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      # Its next major version requires PHP 8.4, and the server supports PHP 8.3
+      - dependency-name: phpunit/phpunit
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: npm
+    directories: [/packages/oauth-dpop-client, /demo/spa]
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker
+    directories: [/, /demo/api, /demo/spa]
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
